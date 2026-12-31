@@ -54,4 +54,33 @@ ORDER BY sales.customer_id ASC;
 - Customer C spent $36.
 
 ***
+**2. 每位顾客一共到这家餐厅消费了多少天？**
+
+````sql
+SELECT 
+  customer_id, 
+  COUNT(DISTINCT order_date) AS visit_count
+FROM dannys_diner.sales
+GROUP BY customer_id;
+````
+
+#### **步骤：**
+
+- 使用 **COUNT(DISTINCT&#x20;**`order_date`**)** 统计每位顾客到店的不同日期数量，从而确定每位顾客一共到店了多少天。
+- 在计算到店次数时，务必使用 **DISTINCT（去重）**，以避免重复计算同一天的到店记录。
+
+例如：如果顾客 A 在 `2021-01-07` 这一天到餐厅消费了两次，如果不使用 **DISTINCT**，就会被错误地计算为 2 天；而实际应该是 1 天。
+
+#### Answer:
+| customer_id | visit_count |
+| ----------- | ----------- |
+| A           | 4          |
+| B           | 6          |
+| C           | 2          |
+
+- Customer A visited 4 times.
+- Customer B visited 6 times.
+- Customer C visited 2 times.
+
+***
 
