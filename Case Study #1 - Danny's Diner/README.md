@@ -84,3 +84,48 @@ GROUP BY customer_id;
 
 ***
 
+**3. 每位顾客购买的第一道菜品是什么？**
+
+````sql
+WITH ordered_sales AS (
+  SELECT 
+    sales.customer_id, 
+    sales.order_date, 
+    menu.product_name,
+    DENSE_RANK() OVER (
+      PARTITION BY sales.customer_id 
+      ORDER BY sales.order_date) AS rank
+  FROM dannys_diner.sales
+  INNER JOIN dannys_diner.menu
+    ON sales.product_id = menu.product_id
+)
+
+SELECT 
+  customer_id, 
+  product_name
+FROM ordered_sales
+WHERE rank = 1
+GROUP BY customer_id, product_name;
+````
+
+#### **步骤：**
+
+- 创建一个名为 `ordered_sales_cte` 的公用表表达式（CTE）。在 CTE 中，使用 **DENSE_RANK()** 窗口函数计算每条记录的排名，并创建一个名为 `rank` 的新列。通过 **PARTITION BY** 子句按照 `customer_id` 对数据进行分区，再通过 **ORDER BY** 子句按照 `order_date` 对每个分区内的记录进行排序。
+- 在外层查询中，选择需要的列，并在 **WHERE** 子句中添加筛选条件，只保留 `rank` 等于 1 的记录，也就是每位顾客对应分区中的第一条记录。
+- 使用 **GROUP BY** 子句，按照 `customer_id` 和 `product_name` 对结果进行分组。
+
+#### Answer:
+| customer_id | product_name | 
+| ----------- | ----------- |
+| A           | curry        | 
+| A           | sushi        | 
+| B           | curry        | 
+| C           | ramen        |
+
+- 顾客 A 同时点了咖喱和寿司，因此这两道菜都是其首次点购的菜品。
+- 顾客 B 的第一笔订单是咖喱。
+- 顾客 C 的第一笔订单是拉面。
+
+***
+
+
