@@ -1,7 +1,7 @@
 # SQL-Challenge
 #8WeekSQLChallenge 八周 SQL 挑战案例分析与解答
 
-本代码仓库收录了 **[#8WeekSQLChallenge](https://8weeksqlchallenge.com)** 中 8 个案例分析的解决方案。
+本代码仓库收录了 **[#8WeekSQLChallenge](https://8weeksqlchallenge.com)** 中 3 个案例分析的解决方案。
 
 它展示了我解决各种 SQL 挑战的能力，同时体现了我在 SQL 查询编写和问题解决方面的专业技能。
 
