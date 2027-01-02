@@ -11,4 +11,4 @@
 
 请在下方查找各个案例分析的解决方案链接。只需点击相应链接，即可查看每个案例的详细解答。
 - [Case Study #1: Danny's Diner](https://github.com/way21475/SQL-Challenge/blob/main/Case%20Study%20%231%20-%20Danny's%20Diner/README.md)
-- [Case Study #2: Pizza Runner](https://github.com/katiehuangx/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232%20-%20Pizza%20Runner/README.md)
+- [Case Study #2: Pizza Runner](https://github.com/way21475/SQL-Challenge/blob/main/Case%20Study%20%232%20-%20Pizza%20Runner/README.md)
